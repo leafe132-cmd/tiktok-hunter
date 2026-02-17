@@ -1,0 +1,17 @@
+name: TikTok Hunter
+on:
+  schedule:
+    - cron: '*/30 * * * *' # سيعمل تلقائياً كل 30 دقيقة
+  workflow_dispatch: # زر للتشغيل اليدوي
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      - name: Setup Python
+        uses: actions/setup-python@v2
+        with:
+          python-version: '3.9'
+      - run: pip install pyTelegramBotAPI requests
+      - run: python bot.py
+      
